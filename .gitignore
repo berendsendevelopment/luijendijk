@@ -25,3 +25,4 @@ node_modules/
 *.sql
 *.sqlite
 download.zip
+wp-config.php

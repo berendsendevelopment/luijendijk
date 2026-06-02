@@ -21,9 +21,24 @@ if (!defined('ABSPATH')) {
       <div class="contactBar mb-6 hidden" id="contactBar">
         <div class="container mx-auto px-6 lg:px-8">
           <ul class="md:flex justify-end md:space-x-4 text-sm">
-            <li><img src="<?php echo esc_url(get_template_directory_uri() . '/images/icons/locatie_dark.png'); ?>" alt="" class="mr-2" style="font-weight: 500;"><a href="https://goo.gl/maps/o2E3HGnfDokZ6kFd9" target="_blank" class="hover:text-brand-orange">Vordenseweg 21, 7231 PC Warnsveld</a></li>
-            <li><img src="<?php echo esc_url(get_template_directory_uri() . '/images/icons/mail_dark.png'); ?>" alt="" class="mr-2"><a href="mailto:info@luijendijk-hoveniers.nl" class="hover:text-brand-orange">info@luijendijk-hoveniers.nl</a></li>
-            <li><img src="<?php echo esc_url(get_template_directory_uri() . '/images/icons/telefoon_dark.png'); ?>" alt="" class="mr-2"><a href="tel:0575431693" class="hover:text-brand-orange">0575 43 16 93</a></li>
+            <li>
+              <a href="https://goo.gl/maps/o2E3HGnfDokZ6kFd9" target="_blank" class="inline-flex items-center hover:text-brand-orange transition-colors">
+                <svg aria-hidden="true" class="w-4 h-4 mr-2 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+                Vordenseweg 21, 7231 PC Warnsveld
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@luijendijk-hoveniers.nl" class="inline-flex items-center hover:text-brand-orange transition-colors">
+                <svg aria-hidden="true" class="w-4 h-4 mr-2 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                info@luijendijk-hoveniers.nl
+              </a>
+            </li>
+            <li>
+              <a href="tel:0575431693" class="inline-flex items-center hover:text-brand-orange transition-colors">
+                <svg aria-hidden="true" class="w-4 h-4 mr-2 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 01.95-.27 11.72 11.72 0 003.71.59 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.71 1 1 0 01-.27.95l-2.2 2.13z"/></svg>
+                0575 43 16 93
+              </a>
+            </li>
             <li>
               <div class="flex space-x-2 items-center">
                 <a href="https://www.facebook.com/hoveniersluijendijk/" target="_blank" aria-label="Facebook" class="text-gray transition-colors fb-icon">
@@ -115,9 +130,24 @@ if (!defined('ABSPATH')) {
         ?>
         <a href="<?php echo esc_url(home_url('/')); ?>offerte-aanvragen" class="mt-4 bg-brand-orange hover:bg-orange-600 text-white font-medium py-3 px-8 rounded-full text-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105">Offerte Aanvragen</a>
         <ul class="md:flex justify-center md:space-x-4 text-l mobContactBar items-center text-center">
-          <li class="mt-2"><img src="<?php echo esc_url(get_template_directory_uri() . '/images/icons/locatie_dark.png'); ?>" alt="" class="mr-2">Vordenseweg 21, 7231 PC Warnsveld</li>
-          <li class="mt-2"><img src="<?php echo esc_url(get_template_directory_uri() . '/images/icons/mail_dark.png'); ?>" alt="" class="mr-2"><a href="mailto:info@luijendijk-hoveniers.nl">info@luijendijk-hoveniers.nl</a></li>
-          <li class="mt-2"><img src="<?php echo esc_url(get_template_directory_uri() . '/images/icons/telefoon_dark.png'); ?>" alt="" class="mr-2"><a href="tel:0575431693">0575 43 16 93</a></li>
+          <li class="mt-2">
+            <a href="https://goo.gl/maps/o2E3HGnfDokZ6kFd9" target="_blank" class="inline-flex items-center hover:text-brand-orange transition-colors">
+              <svg aria-hidden="true" class="w-4 h-4 mr-2 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+              Vordenseweg 21, 7231 PC Warnsveld
+            </a>
+          </li>
+          <li class="mt-2">
+            <a href="mailto:info@luijendijk-hoveniers.nl" class="inline-flex items-center hover:text-brand-orange transition-colors">
+              <svg aria-hidden="true" class="w-4 h-4 mr-2 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              info@luijendijk-hoveniers.nl
+            </a>
+          </li>
+          <li class="mt-2">
+            <a href="tel:0575431693" class="inline-flex items-center hover:text-brand-orange transition-colors">
+              <svg aria-hidden="true" class="w-4 h-4 mr-2 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 01.95-.27 11.72 11.72 0 003.71.59 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.71 1 1 0 01-.27.95l-2.2 2.13z"/></svg>
+              0575 43 16 93
+            </a>
+          </li>
         </ul>
       </div>
     </div>

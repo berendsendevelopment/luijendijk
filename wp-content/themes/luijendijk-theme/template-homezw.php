@@ -260,13 +260,22 @@ $q = new WP_Query([
         </div>
       </form>
       <?php } ?>
-      <div class="mt-12 text-center">
-        <p class="text-brand-gray-medium mb-2">Of neem direct contact op:</p>
-        <p class="text-brand-green font-medium text-lg">
-          <a href="tel:0575431693" class="hover:text-brand-orange transition-colors">0575 43 16 93</a> |
-          <a href="mailto:info@luijendijk-hoveniers.nl" class="hover:text-brand-orange transition-colors">info@luijendijk-hoveniers.nl</a>
+      <div class="mt-12 text-center space-y-3">
+        <p class="text-brand-gray-medium">Of neem direct contact op:</p>
+        <!-- <p class="text-brand-gray-medium inline-flex items-center justify-center gap-2">
+          <svg aria-hidden="true" class="w-4 h-4 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg>
+          Vordenseweg 21, 7231 PC Warnsveld
+        </p> -->
+        <p class="text-brand-green font-medium text-lg flex flex-col sm:flex-row sm:items-center sm:justify-center sm:gap-4">
+          <a href="tel:0575431693" class="inline-flex items-center hover:text-brand-orange transition-colors">
+            <svg aria-hidden="true" class="w-4 h-4 mr-2 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 01.95-.27 11.72 11.72 0 003.71.59 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.72 11.72 0 00.59 3.71 1 1 0 01-.27.95l-2.2 2.13z"/></svg>
+            0575 43 16 93
+          </a>
+          <a href="mailto:info@luijendijk-hoveniers.nl" class="inline-flex items-center hover:text-brand-orange transition-colors">
+            <svg aria-hidden="true" class="w-4 h-4 mr-2 icon-current" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            info@luijendijk-hoveniers.nl
+          </a>
         </p>
-        <p class="text-brand-gray-medium mt-1">Vordenseweg 21, 7231 PC Warnsveld</p>
       </div>
     </div>
   </div>
@@ -279,26 +288,32 @@ $q = new WP_Query([
       <p class="text-lg text-brand-gray-medium max-w-2xl mx-auto"><?php the_field("reviews_subtitel"); ?></p>
       <div class="mt-4 h-1 w-24 bg-brand-orange mx-auto rounded-full"></div>
     </div>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <?php
-      $rows = get_field('reviews');
-        if( $rows ) {
-            foreach( $rows as $row ) {
-                // var_dump($row);
-                $quotes[] = [
-                  'quote' => $row['review_tekst'],
-                  'author' => $row['review_naam']
-                ];
-            }
-        }
-      $d = 100;
-      foreach($quotes as $q): ?>
-      <div class="bg-white p-8 rounded-xl shadow-xl observe-me fade-in" style="--delay: <?php echo $d; ?>ms;">
-        <svg class="w-10 h-10 text-brand-green-light mb-4" fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M6 22 L6 12 Q6 6 12 6 L13 6 L13 10 L12 10 Q10 10 10 12 L10 13 L14 13 L14 22 L6 22 Z M20 22 L20 12 Q20 6 26 6 L27 6 L27 10 L26 10 Q24 10 24 12 L24 13 L28 13 L28 22 L20 22 Z"></path></svg>
-        <p class="text-brand-gray-medium italic leading-relaxed mb-6">"<?php echo esc_html($q['quote']); ?>"</p>
-        <p class="font-semibold font-heading text-brand-green"><?php echo esc_html($q['author']); ?></p>
+    <div class="reviewSwiper swiper">
+      <div class="swiper-wrapper">
+        <?php
+        $quotes = [];
+        $rows = get_field('reviews');
+          if( $rows ) {
+              foreach( $rows as $row ) {
+                  $quotes[] = [
+                    'quote' => $row['review_tekst'],
+                    'author' => $row['review_naam']
+                  ];
+              }
+          }
+        $d = 100;
+        foreach($quotes as $q): ?>
+        <div class="swiper-slide">
+          <div class="bg-white p-8 rounded-xl shadow-xl observe-me fade-in" style="--delay: <?php echo $d; ?>ms;">
+            <svg class="w-10 h-10 text-brand-green-light mb-4" fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M6 22 L6 12 Q6 6 12 6 L13 6 L13 10 L12 10 Q10 10 10 12 L10 13 L14 13 L14 22 L6 22 Z M20 22 L20 12 Q20 6 26 6 L27 6 L27 10 L26 10 Q24 10 24 12 L24 13 L28 13 L28 22 L20 22 Z"></path></svg>
+            <p class="text-brand-gray-medium italic leading-relaxed mb-6">"<?php echo esc_html($q['quote']); ?>"</p>
+            <p class="font-semibold font-heading text-brand-green"><?php echo esc_html($q['author']); ?></p>
+          </div>
+        </div>
+        <?php $d += 100; endforeach; ?>
       </div>
-      <?php $d += 100; endforeach; ?>
+      <div class="swiper-button-prev" aria-label="Vorige review"></div>
+      <div class="swiper-button-next" aria-label="Volgende review"></div>
     </div>
   </div>
 </section>

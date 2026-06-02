@@ -266,6 +266,31 @@ nav a {
     max-width: 85px;
 }
 
+.hero-partner-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+@media screen and (min-width: 1024px) {
+    .hero-partner-logos {
+        justify-content: flex-end;
+    }
+}
+
+.hero-partner-logos img,
+.hero-partner-logo {
+    max-height: 48px;
+    max-width: 160px;
+}
+
+.hero-partner-logos a:hover img {
+    opacity: 1;
+}
+
 .contactBar {
    
     /* brand-cream */
@@ -274,18 +299,25 @@ nav a {
     padding: 15px 0;
 }
 
-.contactBar img {
+.contactBar .icon-current,
+.mobContactBar .icon-current,
+.footer-contact .icon-current {
     width: 15px;
     height: 15px;
-    vertical-align: middle;
     display: inline-block;
+    flex-shrink: 0;
 }
 
-.mobContactBar img {
-    width: 15px;
-    height: 15px;
-    vertical-align: middle;
-    display: inline-block;
+.contactBar a,
+.mobContactBar a,
+.footer-contact a {
+    color: inherit;
+}
+
+.contactBar a:hover .icon-current,
+.mobContactBar a:hover .icon-current,
+.footer-contact a:hover .icon-current {
+    color: currentColor;
 }
 
 .group:hover .group-hover\:block {
@@ -386,6 +418,29 @@ nav a {
 .acfGallerySwiper .swiper-button-next {
   color: var(--brand-green);
   width: 44px; height: 44px;
+}
+.reviewSwiper .swiper-button-prev,
+.reviewSwiper .swiper-button-next {
+  display: none;
+}
+.reviewSwiper {
+  padding-bottom: 1.5rem;
+}
+.reviewSwiper .swiper-slide {
+  opacity: .45;
+  transform: scale(.96);
+  transition: transform .35s ease, opacity .35s ease;
+}
+.reviewSwiper .swiper-slide-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.reviewSwiper .swiper-slide-next,
+.reviewSwiper .swiper-slide-prev {
+  opacity: .75;
+}
+.reviewSwiper .swiper-slide .observe-me {
+  opacity: 1;
 }
 .acfGalleryThumbs .swiper-slide { cursor: pointer; opacity: .85; }
 .acfGalleryThumbs .swiper-slide-thumb-active { opacity: 1; }

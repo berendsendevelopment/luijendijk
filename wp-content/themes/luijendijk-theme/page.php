@@ -72,31 +72,35 @@ function luij_get_header_slider_images() {
      <?php $partner_logos = luij_get_header_partner_logos(); ?>
 
 <?php if (!empty($partner_logos)): ?>
-  <div class="absolute bottom-6 right-6 z-20 flex gap-4 items-center">
+  <div class="absolute bottom-6 left-0 right-0 z-20">
+    <div class="container mx-auto px-6 lg:px-8">
+      <div class="hero-partner-logos flex flex-wrap items-center justify-center lg:justify-end gap-4 w-full">
 
-    <?php foreach ($partner_logos as $item): 
-      $img  = $item['logo'] ?? null;
-      $link = $item['link'] ?? '';
-      if (!$img) continue;
-    ?>
+        <?php foreach ($partner_logos as $item): 
+          $img  = $item['logo'] ?? null;
+          $link = $item['link'] ?? '';
+          if (!$img) continue;
+        ?>
 
-      <?php if ($link): ?>
-        <a href="<?php echo esc_url($link); ?>" target="_blank" rel="noopener">
-      <?php endif; ?>
+          <?php if ($link): ?>
+            <a href="<?php echo esc_url($link); ?>" target="_blank" rel="noopener noreferrer">
+          <?php endif; ?>
 
-        <img
-          src="<?php echo esc_url($img['url']); ?>"
-          alt="<?php echo esc_attr($img['alt'] ?: 'Partner logo'); ?>"
-          class="h-10 md:h-12 object-contain opacity-90 hover:opacity-100 transition"
-          loading="lazy"
-        >
+            <img
+              src="<?php echo esc_url($img['url']); ?>"
+              alt="<?php echo esc_attr($img['alt'] ?: 'Partner logo'); ?>"
+              class="hero-partner-logo h-10 md:h-12 object-contain opacity-90 hover:opacity-100 transition"
+              loading="lazy"
+            >
 
-      <?php if ($link): ?>
-        </a>
-      <?php endif; ?>
+          <?php if ($link): ?>
+            </a>
+          <?php endif; ?>
 
-    <?php endforeach; ?>
+        <?php endforeach; ?>
 
+      </div>
+    </div>
   </div>
 <?php endif; ?>
   </header>

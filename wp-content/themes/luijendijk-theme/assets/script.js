@@ -96,6 +96,29 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       speed: 600,
     })
+
+    new Swiper('.reviewSwiper', {
+      loop: true,
+      centeredSlides: true,
+      spaceBetween: 24,
+      autoplay: {
+        delay: 6000,
+        disableOnInteraction: false,
+      },
+      speed: 700,
+      navigation: {
+        nextEl: '.reviewSwiper .swiper-button-next',
+        prevEl: '.reviewSwiper .swiper-button-prev',
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 1.4,
+        },
+        1024: {
+          slidesPerView: 3,
+        },
+      },
+    })
   }
 
 
